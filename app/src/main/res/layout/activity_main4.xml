@@ -16,12 +16,30 @@
 
         <TextView
             android:id="@+id/titleText"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_width="166dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="165dp"
+            android:layout_marginTop="413dp"
+            android:layout_marginEnd="112dp"
             android:text="My app title"
             android:textSize="24sp"
-            tools:layout_editor_absoluteX="157dp"
-            tools:layout_editor_absoluteY="417dp"></TextView>
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"></TextView>
+
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="200dp"
+            android:layout_height="55dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="880dp"
+            android:layout_marginEnd="60dp"
+            android:text="My app title"
+            android:textSize="24sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.981"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"></TextView>
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
