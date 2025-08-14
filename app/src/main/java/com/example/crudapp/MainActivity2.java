@@ -40,7 +40,7 @@ public class MainActivity2 extends AppCompatActivity {
         txtv = findViewById(R.id.textView);
         delbtn= findViewById(R.id.button3);
         deltext = findViewById(R.id.delname);
-        upbtn = findViewById(R.id.uppage);
+        upbtn = findViewById(R.id.upgo);
 
         db = openOrCreateDatabase("studentdb1",MODE_PRIVATE,null);
         db.execSQL("create table if not exists studentS (id INTEGER primary key AUTOINCREMENT, name text, email text, pass text)");

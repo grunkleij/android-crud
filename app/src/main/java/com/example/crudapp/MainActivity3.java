@@ -23,42 +23,53 @@ import java.util.List;
 
 public class MainActivity3 extends AppCompatActivity {
 
-    Button upbtn;
-    EditText uid;
-    EditText uname;
-    EditText upass;
-
+    Button upbtn,scrollbtn;
+    EditText uid, uname, upass;
     SQLiteDatabase db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main3);
 
+        // Initialize database
+        db = openOrCreateDatabase("studentdb1", MODE_PRIVATE, null);
+        db.execSQL("CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT, pass TEXT)");
 
-        db = openOrCreateDatabase("studentdb1",MODE_PRIVATE,null);
-        db.execSQL("create table if not exists studentS (id INTEGER primary key AUTOINCREMENT, name text, email text, pass text)");
-
+        // Initialize views
         uid = findViewById(R.id.upid);
         uname = findViewById(R.id.upname);
         upass = findViewById(R.id.uppass);
+        upbtn = findViewById(R.id.update); // ✅ THIS WAS MISSING
+        scrollbtn = findViewById(R.id.scrollp);
 
-        upbtn.setOnClickListener(new View.OnClickListener() {
+        scrollbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String id= uid.getText().toString();
-                String name = uid.getText().toString();
-                String pass = uid.getText().toString();
-
-                String query = "update students set name = '"+name+"', '"+pass+"' where id = "+id;
-                db.execSQL(query);
-
-                Intent intent = new Intent(MainActivity3.this, MainActivity2.class);
+                Intent intent = new Intent(MainActivity3.this, MainActivity4.class);
                 startActivity(intent);
             }
         });
 
+        upbtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String id = uid.getText().toString();
+                String name = uname.getText().toString();
+                String pass = upass.getText().toString();
 
+                try {
+                    String query = "UPDATE students SET name = '" + name + "', pass = '" + pass + "' WHERE id = " + id;
+                    db.execSQL(query);
+                    Toast.makeText(MainActivity3.this, "Updated successfully", Toast.LENGTH_SHORT).show();
 
+                    Intent intent = new Intent(MainActivity3.this, MainActivity2.class);
+                    startActivity(intent);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity3.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
+            }
+        });
     }
 }
