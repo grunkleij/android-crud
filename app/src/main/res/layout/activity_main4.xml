@@ -19,11 +19,12 @@
             android:layout_width="166dp"
             android:layout_height="50dp"
             android:layout_marginStart="165dp"
-            android:layout_marginTop="413dp"
+            android:layout_marginTop="456dp"
             android:layout_marginEnd="112dp"
             android:text="My app title"
             android:textSize="24sp"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"></TextView>
 
@@ -32,12 +33,12 @@
             android:layout_width="200dp"
             android:layout_height="55dp"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="880dp"
+            android:layout_marginTop="792dp"
             android:layout_marginEnd="60dp"
             android:text="My app title"
             android:textSize="24sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.981"
+            app:layout_constraintHorizontal_bias="0.663"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"></TextView>
 

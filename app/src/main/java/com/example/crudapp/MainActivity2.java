@@ -42,9 +42,10 @@ public class MainActivity2 extends AppCompatActivity {
         deltext = findViewById(R.id.delname);
         upbtn = findViewById(R.id.upgo);
 
+
         db = openOrCreateDatabase("studentdb1",MODE_PRIVATE,null);
         db.execSQL("create table if not exists studentS (id INTEGER primary key AUTOINCREMENT, name text, email text, pass text)");
-
+        refresh();
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -89,8 +90,6 @@ public class MainActivity2 extends AppCompatActivity {
             result.append("\tname: ").append(name);
             result.append("\tpassword ").append(password);
             result.append("\n");
-
-
 
         }
         cursor.close();
